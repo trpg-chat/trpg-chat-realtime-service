@@ -1,0 +1,25 @@
+server:
+  shutdown: graceful
+  address: ${BIND_ADDRESS:0.0.0.0}
+  port: ${PORT:8080}
+  forward-headers-strategy: framework
+spring:
+  lifecycle:
+    timeout-per-shutdown-phase: 25s
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:55432/trpg}
+    username: ${DATABASE_USER:trpg}
+    password: ${DATABASE_PASSWORD:trpg-local}
+    hikari:
+      read-only: true
+      maximum-pool-size: 4
+      minimum-idle: 1
+      connection-timeout: 3000
+  jdbc:
+    template:
+      query-timeout: 5s
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      timeout: 2s
